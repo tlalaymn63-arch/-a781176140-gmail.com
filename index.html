@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#174a40" />
+    <title>أذكار المسلم</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="icon-button" type="button" id="menuButton" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand">
+          <div class="brand-mark">أذكار</div>
+          <div>
+            <strong>المسلم</strong>
+            <small>حصن المؤمن</small>
+          </div>
+        </div>
+        <button class="icon-button search-button" type="button" id="searchButton" aria-label="بحث">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-pattern"></div>
+          <div class="hero-content">
+            <p class="date" id="gregorianDate"></p>
+            <h1 id="greeting">أذكار الصباح</h1>
+            <p id="heroSubtext">ابدأ يومك بذكر الله</p>
+          </div>
+          <div class="hero-decoration" aria-hidden="true">
+            <span>ٱللَّٰهُ</span>
+          </div>
+        </section>
+
+        <div class="search-wrap" id="searchWrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          <input id="searchInput" type="search" placeholder="ابحث في الأذكار..." />
+        </div>
+
+        <section class="categories" aria-label="أقسام الأذكار">
+          <button class="category-card morning active" type="button" data-category="morning">
+            <span class="category-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"></path><circle cx="12" cy="12" r="4"></circle></svg>
+            </span>
+            <span><strong>أذكار الصباح</strong><small>استيقظ بقلب مطمئن</small></span>
+          </button>
+          <button class="category-card evening" type="button" data-category="evening">
+            <span class="category-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"></path></svg>
+            </span>
+            <span><strong>أذكار المساء</strong><small>تناغم مع غروب الشمس</small></span>
+          </button>
+          <button class="category-card prayer" type="button" data-category="prayer">
+            <span class="category-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M9 20v-7a3 3 0 0 1 6 0v7M12 10V4M10 6h4"></path></svg>
+            </span>
+            <span><strong>أذكار الصلاة</strong><small>بعد الفريضة</small></span>
+          </button>
+          <button class="category-card sleep" type="button" data-category="sleep">
+            <span class="category-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-5a6 6 0 0 1 12 0v5M9 9V7a3 3 0 0 1 6 0v2"></path></svg>
+            </span>
+            <span><strong>أذكار النوم</strong><small>نام مطمئنًا</small></span>
+          </button>
+        </section>
+
+        <section class="quran-section" id="quranSection" hidden>
+          <div class="section-heading">
+            <div>
+              <p>القرآن الكريم</p>
+              <h2>فهرس السور</h2>
+            </div>
+          </div>
+          <div class="quran-list" id="quranList"></div>
+        </section>
+
+        <section class="tasbeeh-section" id="tasbeehSection" hidden>
+          <div class="tasbeeh-ring">
+            <button type="button" id="tasbeehCount" aria-label="عد التسبيح">0</button>
+            <span id="tasbeehPhrase">سُبْحَانَ اللَّهِ</span>
+          </div>
+          <div class="tasbeeh-options">
+            <button type="button" data-phrase="سُبْحَانَ اللَّهِ" class="active">سبحان الله</button>
+            <button type="button" data-phrase="الْحَمْدُ لِلَّهِ">الحمد لله</button>
+            <button type="button" data-phrase="اللَّهُ أَكْبَرُ">الله أكبر</button>
+          </div>
+          <button type="button" class="tasbeeh-reset" id="tasbeehReset">إعادة التسبيح</button>
+        </section>
+
+        <section class="list-section">
+          <div class="section-heading">
+            <div>
+              <p>الأذكار المختارة</p>
+              <h2 id="listTitle">أذكار الصباح</h2>
+            </div>
+            <button class="text-button" type="button" id="resetButton">إعادة العد</button>
+          </div>
+          <div class="zikr-list" id="zikrList"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="التنقل">
+        <button class="nav-item active" type="button" data-view="azkar">
+          <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"></path></svg>
+          <span>الأذكار</span>
+        </button>
+        <button class="nav-item" type="button" data-view="quran">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v17H7.5A3.5 3.5 0 0 0 4 22Zm16 0A3.5 3.5 0 0 0 16.5 2H12v17h4.5A3.5 3.5 0 0 1 20 22Z"></path></svg>
+          <span>القرآن</span>
+        </button>
+        <button class="nav-item" type="button" data-view="tasbeeh">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+          <span>التسبيح</span>
+        </button>
+        <button class="nav-item" type="button" data-view="favorites">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 13A5 5 0 0 1 12 6a5 5 0 0 1 7.5 7Z"></path></svg>
+          <span>المفضلة</span>
+        </button>
+        <button class="nav-item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1A7 7 0 0 0 14.7 6L14.4 3h-4.8L9.3 6a7 7 0 0 0-1.8 1.1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1A7 7 0 0 0 9.3 18l.3 3h4.8l.3-3a7 7 0 0 0 1.8-1.1l2.4 1 2-3.4-2-1.5a7 7 0 0 0 .1-1Z"></path></svg>
+          <span>الإعدادات</span>
+        </button>
+      </nav>
+    </div>
+    <div class="toast" id="toast">تم النسخ</div>
+    <script src="app.js"></script>
+  </body>
+</html>
