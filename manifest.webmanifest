@@ -1,0 +1,19 @@
+{
+  "name": "أذكار المسلم",
+  "short_name": "أذكار المسلم",
+  "description": "أذكار وقرآن كريم وتسبيح",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ed",
+  "theme_color": "#174a40",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
